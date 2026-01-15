@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAIF STORE | 120+ Programs Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        body { background-color: #000; color: #fff; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; margin: 0; }
+        .glass-card { background: #080808; border: 1px solid #1a1a1a; transition: 0.3s; border-radius: 20px; }
+        .glass-card:hover { border-color: #fff; transform: translateY(-5px); box-shadow: 0 0 20px rgba(255,255,255,0.05); }
+        .nav-fixed { position: sticky; top: 0; z-index: 1000; background: rgba(0,0,0,0.9); backdrop-filter: blur(15px); border-bottom: 1px solid #111; }
+        .btn-dl { background: #fff; color: #000; font-weight: 800; border-radius: 10px; text-align: center; padding: 8px; font-size: 11px; transition: 0.3s; }
+        .btn-dl:hover { background: #ccc; }
+        .category-h { border-right: 4px solid #fff; padding-right: 15px; margin: 50px 0 25px; font-weight: 900; font-size: 1.5rem; }
+        .social-icon { transition: 0.3s; opacity: 0.8; }
+        .social-icon:hover { opacity: 1; transform: scale(1.1); }
+        input::placeholder { color: #555; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-fixed px-6 py-4 flex justify-between items-center">
+        <div class="text-3xl font-black italic tracking-tighter uppercase">Naif Store</div>
+        <div class="flex gap-4">
+            <a href="https://snapchat.com/add/n2x-6" target="_blank" class="social-icon text-yellow-400 text-xl"><i class="fab fa-snapchat"></i></a>
+            <a href="https://instagram.com/n__2l6" target="_blank" class="social-icon text-pink-500 text-xl"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@uzlc" target="_blank" class="social-icon text-white text-xl"><i class="fab fa-tiktok"></i></a>
+            <a href="https://discord.com/users/n2l6_" target="_blank" class="social-icon text-indigo-500 text-xl"><i class="fab fa-discord"></i></a>
+        </div>
+    </nav>
+
+    <header class="text-center py-16 px-4">
+        <h1 class="text-6xl font-black mb-4 uppercase italic">The Library</h1>
+        <p class="text-gray-500 max-w-2xl mx-auto mb-8">المكتبة الشاملة - 120 برنامجاً للكمبيوتر بروابط رسمية ومباشرة</p>
+        
+        <div class="mb-10 inline-flex items-center gap-3 bg-[#111] border border-white/5 px-6 py-2 rounded-full">
+            <i class="fas fa-signal text-green-500"></i>
+            <span class="text-xs font-bold tracking-widest">LIVE HITS:</span>
+            <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fnaif-mega-store.github.io&count_bg=%2300000000&title_bg=%2300000000&icon_color=%23FFFFFF&title=VISITS&edge_flat=true" alt="">
+        </div>
+
+        <div class="max-w-3xl mx-auto flex gap-2 bg-[#0d0d0d] p-2 rounded-2xl border border-white/10 shadow-2xl">
+            <input type="text" id="progSearch" placeholder="ابحث عن أي برنامج بالاسم..." class="w-full bg-transparent p-4 outline-none text-right text-lg">
+            <button onclick="runSearch()" class="bg-white text-black px-10 rounded-xl font-black uppercase">بحث</button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-32" id="gridContent"></main>
+
+    <footer class="py-20 border-t border-white/5 bg-[#050505] text-center">
+        <div class="text-3xl font-black italic mb-8 uppercase">Naif Store</div>
+        
+        <div class="flex justify-center gap-10 mb-8">
+            <a href="https://snapchat.com/add/n2x-6" target="_blank" class="text-3xl text-yellow-400 social-icon"><i class="fab fa-snapchat"></i></a>
+            <a href="https://instagram.com/n__2l6" target="_blank" class="text-3xl text-pink-500 social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@uzlc" target="_blank" class="text-3xl text-white social-icon"><i class="fab fa-tiktok"></i></a>
+            <a href="https://discord.com/users/n2l6_" target="_blank" class="text-3xl text-indigo-500 social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+        
+        <p class="text-gray-600 text-[10px] font-black uppercase tracking-[0.3em]">© 2026 Developed By Naif - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const libraryData = [
+            { cat: "🛡️ الحماية والأمان", apps: [
+                { n: "Windows Defender", d: "microsoft.com", u: "https://www.microsoft.com/en-us/windows/windows-defender" },
+                { n: "Malwarebytes Free", d: "malwarebytes.com", u: "https://www.malwarebytes.com/mwb-download" },
+                { n: "Bitwarden", d: "bitwarden.com", u: "https://bitwarden.com/download/" },
+                { n: "KeePass", d: "keepass.info", u: "https://keepass.info/download.html" },
+                { n: "VeraCrypt", d: "veracrypt.fr", u: "https://www.veracrypt.fr/en/Downloads.html" },
+                { n: "simplewall", d: "github.com", u: "https://github.com/henrypp/simplewall/releases" },
+                { n: "Proton VPN", d: "protonvpn.com", u: "https://protonvpn.com/download" },
+                { n: "OpenVPN", d: "openvpn.net", u: "https://openvpn.net/community-downloads/" },
+                { n: "WireGuard", d: "wireguard.com", u: "https://www.wireguard.com/install/" },
+                { n: "Tailscale", d: "tailscale.com", u: "https://tailscale.com/download" }
+            ]},
+            { cat: "🔄 التعريفات والتحديثات", apps: [
+                { n: "NVIDIA Drivers", d: "nvidia.com", u: "https://www.nvidia.com/download/index.aspx" },
+                { n: "AMD Adrenalin", d: "amd.com", u: "https://www.amd.com/en/support" },
+                { n: "Intel Driver", d: "intel.com", u: "https://www.intel.com/content/www/us/en/support/detect.html" },
+                { n: "GeForce Experience", d: "nvidia.com", u: "https://www.nvidia.com/en-us/geforce/geforce-experience/" },
+                { n: "Patch My PC", d: "patchmypc.com", u: "https://patchmypc.com/home-updater" },
+                { n: "Winget", d: "microsoft.com", u: "https://github.com/microsoft/winget-cli/releases" }
+            ]},
+            { cat: "🚀 تنظيف وتسريع النظام", apps: [
+                { n: "BleachBit", d: "bleachbit.org", u: "https://www.bleachbit.org/download" },
+                { n: "Autoruns", d: "microsoft.com", u: "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns" },
+                { n: "Process Explorer", d: "microsoft.com", u: "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer" },
+                { n: "Process Lasso", d: "bitsum.com", u: "https://bitsum.com/" },
+                { n: "ISLC", d: "wagnardsoft.com", u: "https://www.wagnardsoft.com/" },
+                { n: "WizTree", d: "diskanalyzer.com", u: "https://diskanalyzer.com/download" },
+                { n: "WinDirStat", d: "windirstat.net", u: "https://windirstat.net/" },
+                { n: "Geek Uninstaller", d: "geekuninstaller.com", u: "https://geekuninstaller.com/download" },
+                { n: "Revo Uninstaller", d: "revouninstaller.com", u: "https://www.revouninstaller.com/" },
+                { n: "FanControl", d: "getfancontrol.com", u: "https://getfancontrol.com/" },
+                { n: "ThrottleStop", d: "techpowerup.com", u: "https://www.techpowerup.com/" },
+                { n: "Timer Resolution", d: "coderbag.com", u: "https://coderbag.com/" }
+            ]},
+            { cat: "📊 مراقبة القطع", apps: [
+                { n: "CPU-Z", d: "cpuid.com", u: "https://www.cpuid.com/softwares/cpu-z.html" },
+                { n: "GPU-Z", d: "techpowerup.com", u: "https://www.techpowerup.com/gpuz/" },
+                { n: "HWiNFO", d: "hwinfo.com", u: "https://www.hwinfo.com/download/" },
+                { n: "HWMonitor", d: "cpuid.com", u: "https://www.cpuid.com/softwares/hwmonitor.html" },
+                { n: "LatencyMon", d: "resplendence.com", u: "https://www.resplendence.com/latencymon" }
+            ]},
+            { cat: "🌐 المتصفحات", apps: [
+                { n: "Google Chrome", d: "google.com", u: "https://www.google.com/chrome/" },
+                { n: "Mozilla Firefox", d: "mozilla.org", u: "https://www.mozilla.org/firefox/" },
+                { n: "Brave", d: "brave.com", u: "https://brave.com/" },
+                { n: "Microsoft Edge", d: "microsoft.com", u: "https://www.microsoft.com/edge" },
+                { n: "LibreWolf", d: "librewolf.net", u: "https://librewolf.net/" },
+                { n: "Tor Browser", d: "torproject.org", u: "https://www.torproject.org/download/" }
+            ]},
+            { cat: "📁 إدارة الملفات والضغط", apps: [
+                { n: "7-Zip", d: "7-zip.org", u: "https://www.7-zip.org/" },
+                { n: "PeaZip", d: "peazip.github.io", u: "https://peazip.github.io/" },
+                { n: "NanaZip", d: "github.com", u: "https://github.com/M2Team/NanaZip" },
+                { n: "WinRAR", d: "win-rar.com", u: "https://www.win-rar.com/" },
+                { n: "Everything", d: "voidtools.com", u: "https://www.voidtools.com/" },
+                { n: "FreeCommander", d: "freecommander.com", u: "https://freecommander.com/en/downloads/" },
+                { n: "Q-Dir", d: "softwareok.com", u: "https://www.softwareok.com/?seite=Freeware/Q-Dir" }
+            ]},
+            { cat: "📚 أوفيس و PDF", apps: [
+                { n: "LibreOffice", d: "libreoffice.org", u: "https://www.libreoffice.org/" },
+                { n: "ONLYOFFICE", d: "onlyoffice.com", u: "https://www.onlyoffice.com/" },
+                { n: "SumatraPDF", d: "sumatrapdfreader.org", u: "https://www.sumatrapdfreader.org/" },
+                { n: "Foxit Reader", d: "foxit.com", u: "https://www.foxit.com/pdf-reader/" },
+                { n: "PDF24 Creator", d: "pdf24.org", u: "https://www.pdf24.org/" },
+                { n: "Calibre", d: "calibre-ebook.com", u: "https://calibre-ebook.com/" },
+                { n: "Zotero", d: "zotero.org", u: "https://www.zotero.org/" }
+            ]},
+            { cat: "🎨 التصميم والإبداع", apps: [
+                { n: "GIMP", d: "gimp.org", u: "https://www.gimp.org/" },
+                { n: "Inkscape", d: "inkscape.org", u: "https://inkscape.org/" },
+                { n: "Krita", d: "krita.org", u: "https://krita.org/" },
+                { n: "Blender", d: "blender.org", u: "https://www.blender.org/" },
+                { n: "Paint.NET", d: "getpaint.net", u: "https://www.getpaint.net/" },
+                { n: "Canva PC", d: "canva.com", u: "https://www.canva.com/download/windows/" },
+                { n: "ImageGlass", d: "imageglass.org", u: "https://imageglass.org/" }
+            ]},
+            { cat: "🎮 الألعاب واللانشرات", apps: [
+                { n: "Steam", d: "steampowered.com", u: "https://store.steampowered.com/about/" },
+                { n: "Epic Games", d: "epicgames.com", u: "https://www.epicgames.com/store/download" },
+                { n: "Battle.net", d: "blizzard.com", u: "https://www.blizzard.com/apps/battle.net/" },
+                { n: "EA App", d: "ea.com", u: "https://www.ea.com/ea-app" },
+                { n: "Ubisoft Connect", d: "ubisoft.com", u: "https://ubisoftconnect.com/" },
+                { n: "GOG Galaxy", d: "gog.com", u: "https://www.gogalaxy.com/" },
+                { n: "SteamCMD", d: "valve.com", u: "https://developer.valvesoftware.com/wiki/SteamCMD" },
+                { n: "Playnite", d: "playnite.link", u: "https://playnite.link/" }
+            ]},
+            { cat: "🎮 ملحقات وأدوات القيمنق", apps: [
+                { n: "DS4Windows", d: "ds4-windows.com", u: "https://ds4-windows.com/" },
+                { n: "JoyToKey", d: "joytokey.net", u: "https://joytokey.net/en/download" },
+                { n: "AntiMicroX", d: "github.com", u: "https://github.com/AntiMicroX/antimicrox/releases" },
+                { n: "Xbox App", d: "xbox.com", u: "https://www.xbox.com/apps/xbox-app-for-pc" },
+                { n: "MSI Afterburner", d: "msi.com", u: "https://www.msi.com/Landing/afterburner" },
+                { n: "RTSS", d: "guru3d.com", u: "https://www.guru3d.com/files-details/rtss-rivatuner-statistics-server-download.html" },
+                { n: "Lossless Scaling", d: "steampowered.com", u: "https://store.steampowered.com/app/993090/" },
+                { n: "Reshade", d: "reshade.me", u: "https://reshade.me/" }
+            ]},
+            { cat: "🖱️ برامج الشركات (Gear)", apps: [
+                { n: "Logitech G HUB", d: "logitechg.com", u: "https://www.logitechg.com/en-us/innovation/g-hub.html" },
+                { n: "Razer Synapse", d: "razer.com", u: "https://www.razer.com/synapse-3" },
+                { n: "SteelSeries GG", d: "steelseries.com", u: "https://steelseries.com/gg" },
+                { n: "MSI Center", d: "msi.com", u: "https://www.msi.com/Software/MSI-Center" },
+                { n: "Armoury Crate", d: "asus.com", u: "https://www.asus.com/armoury-crate/" },
+                { n: "Corsair iCUE", d: "corsair.com", u: "https://www.corsair.com/icue" }
+            ]},
+            { cat: "🎥 الميديا والصوت والبث", apps: [
+                { n: "VLC Player", d: "videolan.org", u: "https://www.videolan.org/vlc/" },
+                { n: "OBS Studio", d: "obsproject.com", u: "https://obsproject.com/" },
+                { n: "Streamlabs", d: "streamlabs.com", u: "https://streamlabs.com/" },
+                { n: "Medal.tv", d: "medal.tv", u: "https://medal.tv/" },
+                { n: "Bandicam", d: "bandicam.com", u: "https://www.bandicam.com/downloads/" },
+                { n: "Audacity", d: "audacityteam.org", u: "https://www.audacityteam.org/" },
+                { n: "MusicBee", d: "getmusicbee.com", u: "https://getmusicbee.com/" },
+                { n: "Voicemeeter", d: "vb-audio.com", u: "https://vb-audio.com/Voicemeeter/banana.htm" },
+                { n: "Equalizer APO", d: "sourceforge.net", u: "https://sourceforge.net/projects/equalizerapo/" }
+            ]},
+            { cat: "💻 البرمجة والتطوير", apps: [
+                { n: "VS Code", d: "visualstudio.com", u: "https://code.visualstudio.com/" },
+                { n: "Notepad++", d: "notepad-plus-plus.org", u: "https://notepad-plus-plus.org/" },
+                { n: "Git", d: "git-scm.com", u: "https://git-scm.com/" },
+                { n: "Docker Desktop", d: "docker.com", u: "https://www.docker.com/" },
+                { n: "VirtualBox", d: "virtualbox.org", u: "https://www.virtualbox.org/" },
+                { n: "Postman", d: "postman.com", u: "https://www.postman.com/" },
+                { n: "Wireshark", d: "wireshark.org", u: "https://www.wireshark.org/" },
+                { n: "XAMPP", d: "apachefriends.org", u: "https://www.apachefriends.org/" }
+            ]},
+            { cat: "📦 التحميل والمزامنة", apps: [
+                { n: "FDM", d: "freedownloadmanager.org", u: "https://www.freedownloadmanager.org/" },
+                { n: "qBittorrent", d: "qbittorrent.org", u: "https://www.qbittorrent.org/" },
+                { n: "LocalSend", d: "localsend.org", u: "https://localsend.org/" },
+                { n: "Syncthing", d: "syncthing.net", u: "https://syncthing.net/" },
+                { n: "FreeFileSync", d: "freefilesync.org", u: "https://freefilesync.org/" }
+            ]},
+            { cat: "🧠 الملاحظات والدراسة", apps: [
+                { n: "Notion", d: "notion.so", u: "https://www.notion.so/desktop" },
+                { n: "Obsidian", d: "obsidian.md", u: "https://obsidian.md/" },
+                { n: "Joplin", d: "joplinapp.org", u: "https://joplinapp.org/" },
+                { n: "Anki", d: "ankiweb.net", u: "https://apps.ankiweb.net/" }
+            ]},
+            { cat: "🧰 أدوات النظام الإضافية", apps: [
+                { n: "Rufus", d: "rufus.ie", u: "https://rufus.ie/" },
+                { n: "PowerToys", d: "microsoft.com", u: "https://github.com/microsoft/PowerToys" },
+                { n: "QuickLook", d: "github.com", u: "https://github.com/QL-Win/QuickLook" },
+                { n: "Flow Launcher", d: "flowlauncher.com", u: "https://www.flowlauncher.com/" },
+                { n: "Lively Wallpaper", d: "rocksdanister.github.io", u: "https://rocksdanister.github.io/lively/" },
+                { n: "TranslucentTB", d: "github.com", u: "https://github.com/TranslucentTB/TranslucentTB" }
+            ]},
+            { cat: "🌐 تواصل اجتماعي", apps: [
+                { n: "Discord", d: "discord.com", u: "https://discord.com/download" },
+                { n: "Telegram", d: "telegram.org", u: "https://desktop.telegram.org/" },
+                { n: "WhatsApp", d: "whatsapp.com", u: "https://www.whatsapp.com/download" },
+                { n: "Signal", d: "signal.org", u: "https://signal.org/download/" },
+                { n: "TeamSpeak", d: "teamspeak.com", u: "https://www.teamspeak.com/downloads" },
+                { n: "Zoom", d: "zoom.us", u: "https://zoom.us/download" }
+            ]}
+        ];
+
+        function initStore() {
+            const container = document.getElementById('gridContent');
+            container.innerHTML = libraryData.map(section => `
+                <div class="category-block">
+                    <h2 class="category-h uppercase italic">${section.cat}</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        ${section.apps.map(app => `
+                            <div class="glass-card p-5 flex flex-col items-center text-center prog-card">
+                                <img src="https://www.google.com/s2/favicons?sz=128&domain=${app.d}" 
+                                     onerror="this.src='https://logo.clearbit.com/${app.d}'"
+                                     class="w-12 h-12 mb-4 rounded-xl shadow-lg" alt="">
+                                <h3 class="text-[11px] font-black h-8 flex items-center mb-4 uppercase leading-tight">${app.n}</h3>
+                                <a href="${app.u}" target="_blank" class="btn-dl w-full uppercase tracking-tighter">Download</a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function runSearch() {
+            const val = document.getElementById('progSearch').value.toLowerCase();
+            document.querySelectorAll('.prog-card').forEach(card => {
+                const name = card.querySelector('h3').innerText.toLowerCase();
+                card.style.display = name.includes(val) ? "flex" : "none";
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initStore);
+    </script>
+</body>
+</html>
